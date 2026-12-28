@@ -1,0 +1,34 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.vercel/
+coverage/
+target/
+
+# personal captured saves live outside the repo; test fixtures are intentionally committed
+
+# optional test fixtures kept local only (personal / third-party saves not redistributed)
+packages/core/test/fixtures/slot0_patched.sav
+packages/core/test/fixtures/slot0_thirdparty_100pct.sav
+apps/web/public/sample-100.sav
+.vercel
+release/
+
+# Game saves and personal backups
+*.sav
+*.sav.*
+*.original-*
+
+# Local diagnostic reports
+currency-report.json
+diagnose-*.mjs
+
+# Local dependencies and generated files
+node_modules/
+
+# PyInstaller temporary build files
+/build/
+
+# Compiled application and release packages
+/dist/
