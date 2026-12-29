@@ -3,12 +3,77 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-
 import customtkinter as ctk
 import pymem
 import pymem.process
-
 from tkinter import messagebox
+import subprocess
+from pathlib import Path
+import shutil
+
+# Automatically locate the project directory
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+
+def ensure_core_built():
+    """Install dependencies and build the TypeScript core if missing."""
+
+    core_file = PROJECT_ROOT / "packages" / "core" / "dist" / "index.js"
+
+    if core_file.is_file():
+        print("Save editor core already built.")
+        return True
+
+    print("Preparing Batman Got Duped for first launch...")
+
+    if not shutil.which("node"):
+        raise RuntimeError(
+            "Node.js is not installed. Please install Node.js first."
+        )
+
+    try:
+        print("Checking pnpm installation...")
+
+        subprocess.run(
+            ["cmd.exe", "/d", "/s", "/c", "pnpm --version"],
+            cwd=PROJECT_ROOT,
+            check=True
+        )
+
+        print("Installing project dependencies...")
+
+        subprocess.run(
+            ["cmd.exe", "/d", "/s", "/c", "pnpm install"],
+            cwd=PROJECT_ROOT,
+            check=True
+        )
+
+        print("Building TypeScript core...")
+
+        subprocess.run(
+            [
+                "cmd.exe", "/d", "/s", "/c",
+                "pnpm.cmd --filter @tt-save/core build"
+            ],
+            cwd=PROJECT_ROOT,
+            check=True
+        )
+
+        if not core_file.is_file():
+            raise RuntimeError(
+                "Build finished, but packages/core/dist/index.js "
+                "could not be found."
+            )
+
+        print("Batman Got Duped is ready!")
+        return True
+
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(
+            f"Automatic setup failed. Exit code: {error.returncode}"
+        ) from error
+
+
 
 
 # ==========================================
@@ -25,6 +90,8 @@ if getattr(sys, "frozen", False):
 else:
     ROOT = Path(__file__).resolve().parent
 
+
+ensure_core_built()
 NODE_EXE = ROOT / "runtime" / "node.exe"
 NODE_HELPER = ROOT / "batman_save_editor.mjs"
 
