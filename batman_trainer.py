@@ -857,10 +857,6 @@ memory_output.insert(
 # STATUS & OUTPUT
 # ==========================================
 
-# ==========================================
-# STATUS & OUTPUT
-# ==========================================
-
 status_label = ctk.CTkLabel(
     main_frame,
     text="READY",
@@ -933,14 +929,8 @@ output_box.delete("1.0", "end")
 output_box.insert(
     "1.0",
     "================================\n"
-    "BATMAN TRAINER GUI TEST\n"
+    "BATMAN TRAINER GUI \n"
     "================================\n\n"
-    "If you can read this, the output textbox works.\n\n"
-    "Gold Bricks\n"
-    "Red Bricks\n"
-    "Costumes\n"
-    "Challenges\n"
-    "JavaScript output will appear here."
 )
 
 output_box.see("1.0")

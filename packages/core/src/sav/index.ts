@@ -120,6 +120,17 @@ export class SaveFile {
     return this.enumArrayEntries().length - before;
   }
 
+  /** Backwards-compatible collectible insertion API. */
+addCollectibles(tags: string[], stateValue: string): number {
+  return this.addEntries(tags, stateValue);
+}
+
+/** Insert one enum-array entry into the save. */
+insertEnumEntry(input: EnumEntryInsertion): this {
+  this.doc.body = insertEnumEntry(this.doc.body, input);
+  return this;
+}
+
     /** Update the state of existing collectible entries. */
   /** Update the state of existing collectible entries. */
   setEntriesState(tags: string[], stateValue: string): number {
@@ -147,14 +158,22 @@ export class SaveFile {
 
     return updated;
   }
-  /** Remove collectible entries from the save. */
-  removeEntries(tags: string[]): this {
-    this.doc.body = removeEnumEntriesBatch(this.doc.body, tags);
-    return this;
-  }
-  enums(): EnumField[] {
-    return scanEnums(this.doc.body);
-  }
+
+/** Remove collectible entries from the save. Returns the number removed. */
+removeEntries(tags: string[]): number {
+  const before = this.enumArrayEntries().length;
+
+  this.doc.body = removeEnumEntriesBatch(this.doc.body, tags);
+
+  const after = this.enumArrayEntries().length;
+
+  return before - after;
+}
+
+/** Scan all enum fields in the save. */
+enums(): EnumField[] {
+  return scanEnums(this.doc.body);
+}
 
   /** Members observed per enum type in this save (for richer dropdowns). */
   observedEnums(): Map<string, Set<string>> {
